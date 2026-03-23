@@ -30,6 +30,9 @@
 - `scripts/pm_exec_summary.py`
   - daily execution summary from runtime logs
 
+- `src/health_api.py`
+  - `/health` and `/ready` endpoints for container/orchestrator checks
+
 ## Data path
 
 Hyperliquid candles -> signal -> market side -> Polymarket orderbook gate -> CLOB order post -> position state -> exit manager -> reconcile snapshot/dashboard.

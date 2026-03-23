@@ -32,6 +32,8 @@ Production-oriented trading bot template:
 
 ## 2) Quick start
 
+### Option A: Local Python run
+
 ```bash
 git clone https://github.com/Novals83/polymarket-hl-strategy.git
 cd polymarket-hl-strategy
@@ -45,6 +47,16 @@ cp .env.example .env
 
 ```bash
 ./scripts/pm_stack.sh up
+```
+
+### Option B: One-command Docker deployment (with healthcheck)
+
+```bash
+cp .env.example .env
+# fill secrets in .env
+
+docker compose up -d --build
+curl http://localhost:8080/health
 ```
 
 ### Check stack

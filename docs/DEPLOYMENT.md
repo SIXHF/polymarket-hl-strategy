@@ -18,7 +18,7 @@ Fill `.env` with your own Polymarket credentials.
 .venv/bin/python scripts/pm_reconcile.py --repo .
 ```
 
-## 3) Start services
+## 3) Start services (local)
 
 ```bash
 ./scripts/pm_stack.sh up
@@ -28,6 +28,24 @@ Starts:
 - heartbeat loop
 - reconcile loop
 - live worker
+
+## 3.1) Start with health API (local)
+
+```bash
+./scripts/start_with_health.sh
+# health endpoint:
+# http://localhost:8080/health
+```
+
+## 3.2) Start with Docker Compose
+
+```bash
+cp .env.example .env
+# fill credentials
+
+docker compose up -d --build
+curl http://localhost:8080/health
+```
 
 ## 4) Monitoring
 
