@@ -297,6 +297,8 @@ def main():
     ap.add_argument("--clob-base", default=os.getenv("PM_CLOB_BASE", "https://clob.polymarket.com"))
     ap.add_argument("--market-slug", default=os.getenv("PM_MARKET_SLUG", ""))
     ap.add_argument("--symbol", default=os.getenv("SYMBOL", "BTC"))
+    ap.add_argument("--force-side", default=os.getenv("PM_FORCE_SIDE", ""),
+                    help="Override HL-momentum direction with an explicit UP/DOWN.")
 
     ap.add_argument("--start-equity", type=float, default=float(os.getenv("START_EQUITY", "1000")))
     ap.add_argument("--risk-frac", type=float, default=float(os.getenv("BASE_RISK_FRAC", "0.03")))
@@ -442,6 +444,9 @@ def main():
 
     up, down, up_token, down_token = extract_market_tokens(market)
     side, mom, hl_start, hl_now, hl_vol = hl_signal(cfg.symbol)
+    forced_side = (args.force_side or "").strip().upper()
+    if forced_side in ("UP", "DOWN"):
+        side = forced_side
 
     desired_notional = cfg.start_equity * cfg.risk_frac
     stake_usd = min(desired_notional, cfg.max_notional_usd)
